@@ -187,7 +187,7 @@
   <div class="t-header-label">Strength · Running · Hyrox</div>
   <div class="t-header-title">TRAINING <span style="color:var(--train)">PLAN</span></div>
 
-  <div class="week-pool">Mon Intervals · Tue Push + Quads · Wed Pull + Posterior · Thu Long Run · Fri Upper Hypertrophy · Sat Hyrox-Specific · Sun Mobility + Easy Run</div>
+  <div class="week-pool">Mon Intervals · Tue Legs · Wed Upper A · Thu Long Run · Fri Upper B · Sat Hyrox Circuit · Sun Mobility + Tendon Work</div>
 
   <div class="day-nav">
     <button id="trtab-day1" onclick="showTRTab('day1')" class="active">Mon</button>
@@ -227,7 +227,7 @@
   </div>
 
   <div class="train-panel" id="tr-panel-day2" style="display:none;">
-    <div class="panel-label">Tuesday — Push + Quads</div>
+    <div class="panel-label">Tuesday — Legs</div>
     
 
     <div class="progression">
@@ -240,18 +240,18 @@
     </div>
       <div class="block-label">Compounds</div>
     <div class="t-row static"><span class="t-row-label">Back Squat (heels elevated)</span><span class="week-detail-inline lift-detail" data-lift="sq">—</span></div>
-    <div class="t-row static"><span class="t-row-label">Bench Press</span><span class="week-detail-inline lift-detail" data-lift="bp">—</span></div>
+    <div class="t-row static"><span class="t-row-label">Romanian Deadlift</span><span class="week-detail-inline lift-detail" data-lift="rdl">—</span></div>
       <div class="block-label">Secondary</div>
-    <div class="t-row static"><span class="t-row-label">Strict Press</span><span class="week-detail-inline">3 × 5–6</span></div>
     <div class="t-row static"><span class="t-row-label">Bulgarian Split Squat</span><span class="week-detail-inline">3 × 8 per leg</span></div>
     <div class="t-row static"><span class="t-row-label">Leg Extension</span><span class="week-detail-inline">3 × 12–15</span></div>
+    <div class="t-row static"><span class="t-row-label">Hamstring Curl</span><span class="week-detail-inline">3 × 10</span></div>
       <div class="block-label">Accessory</div>
-    <div class="t-row static"><span class="t-row-label">Triceps Pushdown</span><span class="week-detail-inline">2 × 10</span></div>
+    <div class="t-row static"><span class="t-row-label">Calf Raises</span><span class="week-detail-inline">3 × 10–12</span></div>
   </div>
 
   <div class="train-panel" id="tr-panel-day3" style="display:none;">
-    <div class="panel-label">Wednesday — Pull + Posterior</div>
-    <div class="panel-intro">Keep the Romanian Deadlift moderate: Thursday's long run follows.</div>
+    <div class="panel-label">Wednesday — Upper A</div>
+    
 
     <div class="progression">
       <div class="progression-head">
@@ -261,15 +261,15 @@
       <div class="wk-pills"><button class="wk-pill" data-tab="tr" data-week="1" onclick="setWeek(1)">1</button><button class="wk-pill" data-tab="tr" data-week="2" onclick="setWeek(2)">2</button><button class="wk-pill" data-tab="tr" data-week="3" onclick="setWeek(3)">3</button><button class="wk-pill" data-tab="tr" data-week="4" onclick="setWeek(4)">4</button></div>
       <div class="progression-note">After week 4, start a new cycle from the week 3 weight.</div>
     </div>
-      <div class="block-label">Compounds</div>
-    <div class="t-row static"><span class="t-row-label">Romanian Deadlift</span><span class="week-detail-inline lift-detail" data-lift="rdl">—</span></div>
-    <div class="t-row static"><span class="t-row-label">Weighted Pull-ups</span><span class="week-detail-inline lift-detail" data-lift="wp">—</span></div>
+      <div class="block-label">Compound</div>
+    <div class="t-row static"><span class="t-row-label">Bench Press</span><span class="week-detail-inline lift-detail" data-lift="bp">—</span></div>
       <div class="block-label">Secondary</div>
+    <div class="t-row static"><span class="t-row-label">Strict Press</span><span class="week-detail-inline">3 × 5–6</span></div>
+    <div class="t-row static"><span class="t-row-label">Chest-Supported Row</span><span class="week-detail-inline">4 × 8</span></div>
     <div class="t-row static"><span class="t-row-label">Bent Over Row</span><span class="week-detail-inline">3 × 6–8</span></div>
-    <div class="t-row static"><span class="t-row-label">Hamstring Curl</span><span class="week-detail-inline">3 × 10</span></div>
       <div class="block-label">Accessory</div>
     <div class="t-row static"><span class="t-row-label">Biceps Curl</span><span class="week-detail-inline">3 × 8–10</span></div>
-    <div class="t-row static"><span class="t-row-label">Calf Raises</span><span class="week-detail-inline">3 × 10–12</span></div>
+    <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12–15</span></div>
   </div>
 
   <div class="train-panel" id="tr-panel-day4" style="display:none;">
@@ -282,34 +282,32 @@
   </div>
 
   <div class="train-panel" id="tr-panel-day5" style="display:none;">
-    <div class="panel-label">Friday — Upper Hypertrophy</div>
+    <div class="panel-label">Friday — Upper B</div>
     <div class="panel-intro">Superset the last four exercises to stay inside an hour.</div>
-    <div class="t-row static"><span class="t-row-label">Incline DB Press</span><span class="week-detail-inline">3 × 8</span></div>
-    <div class="t-row static"><span class="t-row-label">Chest-Supported Row</span><span class="week-detail-inline">4 × 8</span></div>
-      <div class="block-label">Superset A</div>
-    <div class="t-row static"><span class="t-row-label">Dips</span><span class="week-detail-inline">3 × 6–8</span></div>
-    <div class="t-row static"><span class="t-row-label">High Row</span><span class="week-detail-inline">3 × 10</span></div>
-      <div class="block-label">Superset B</div>
-    <div class="t-row static"><span class="t-row-label">DB Shrugs</span><span class="week-detail-inline">3 × 10–12</span></div>
-    <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12</span></div>
-  </div>
-
-  <div class="train-panel" id="tr-panel-day6" style="display:none;">
-    <div class="panel-label">Saturday — Hyrox-Specific</div>
-    <div class="panel-intro">One Lunge Block, then one circuit. Keep the whole session to 60–75 minutes.</div>
 
     <div class="progression">
       <div class="progression-head">
-        <div class="progression-label">Cycle week</div>
+        <div class="progression-label">Compound progression</div>
         <div class="week-detail" data-tab="tr">—</div>
       </div>
       <div class="wk-pills"><button class="wk-pill" data-tab="tr" data-week="1" onclick="setWeek(1)">1</button><button class="wk-pill" data-tab="tr" data-week="2" onclick="setWeek(2)">2</button><button class="wk-pill" data-tab="tr" data-week="3" onclick="setWeek(3)">3</button><button class="wk-pill" data-tab="tr" data-week="4" onclick="setWeek(4)">4</button></div>
       <div class="progression-note">After week 4, start a new cycle from the week 3 weight.</div>
     </div>
-      <div class="block-label">Part 1 · Lunge Block (about 15 min)</div>
-    <div class="t-note" style="padding:2px 2px 10px;">Sandbag at race weight. Skip it on days when your circuit already has lunges.</div>
-    <div class="t-row static"><span class="t-row-label">Lunge Block</span><span class="week-detail-inline sat-detail" data-sat="lunge">—</span></div>
-      <div class="block-label">Part 2 · One circuit</div>
+      <div class="block-label">Compound</div>
+    <div class="t-row static"><span class="t-row-label">Weighted Pull-ups</span><span class="week-detail-inline lift-detail" data-lift="wp">—</span></div>
+      <div class="block-label">Secondary</div>
+    <div class="t-row static"><span class="t-row-label">Incline DB Press</span><span class="week-detail-inline">3 × 8–10</span></div>
+      <div class="block-label">Superset A</div>
+    <div class="t-row static"><span class="t-row-label">Dips</span><span class="week-detail-inline">3 × 8</span></div>
+    <div class="t-row static"><span class="t-row-label">High Row</span><span class="week-detail-inline">3 × 10</span></div>
+      <div class="block-label">Superset B</div>
+    <div class="t-row static"><span class="t-row-label">DB Shrugs</span><span class="week-detail-inline">3 × 10–12</span></div>
+    <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12–15</span></div>
+  </div>
+
+  <div class="train-panel" id="tr-panel-day6" style="display:none;">
+    <div class="panel-label">Saturday — Hyrox Circuit</div>
+    <div class="panel-intro">One circuit from the pool. Keep the whole session to 60–75 minutes.</div>
     <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Baseline</span></div>
     <div class="t-body">
       <ul class="steps-list"><li>3×1km Run (60s rest)</li><li>50 WB's</li><li>3×1km Row (60s rest)</li><li>50 WB's</li><li>3×1km Ski (60s rest)</li></ul>
@@ -333,19 +331,19 @@
       <div class="steps-heading">AMRAP 20 — Block 1</div><ul class="steps-list"><li>400m Run</li><li>10 Thrusters</li></ul>
       <div class="steps-heading">AMRAP 20 — Block 2</div><ul class="steps-list"><li>10 Box Jump Overs</li><li>10 Power Clean</li></ul>
     </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Hail Mary</span><div class="row-sub">has lunges</div></div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Hail Mary</span></div>
     <div class="t-body">
       <div class="steps-heading">AMRAP 40</div><ul class="steps-list"><li>1km Run</li><li>1km Row</li><li>30 Barbell Walking Lunges</li></ul>
     </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Leg Commitment</span><div class="row-sub">has lunges</div></div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Leg Commitment</span></div>
     <div class="t-body">
       <div class="steps-heading">5 Rounds</div><ul class="steps-list"><li>10 Front Squats</li><li>40m Sled Push</li><li>20 Reverse Lunge</li><li>400m Run</li></ul>
     </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Christmas Time</span><div class="row-sub">has lunges</div></div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Christmas Time</span></div>
     <div class="t-body">
       <div class="steps-heading">AMRAP 40</div><ul class="steps-list"><li>400m Run</li><li>50m Sled Push (go lighter than 250kg if needed)</li><li>30 Walking Lunges</li></ul>
     </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Elite15</span><div class="row-sub">has lunges</div></div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Elite15</span></div>
     <div class="t-body">
       <div class="steps-heading">Set 1</div><ul class="steps-list"><li>1.5km Run</li><li>3 rounds: 20 BBJ + 150m Farmers Carry</li><li>1.5km Run</li></ul>
       <div class="steps-heading">Set 2</div><ul class="steps-list"><li>5 rounds: 16cal Ski + 16cal Row + 16cal Bike + 200m Run</li></ul>
@@ -354,7 +352,7 @@
   </div>
 
   <div class="train-panel" id="tr-panel-day7" style="display:none;">
-    <div class="panel-label">Sunday — Mobility + Easy Run</div>
+    <div class="panel-label">Sunday — Mobility + Tendon Work</div>
     
       <div class="block-label">Ankle</div>
       <div class="t-item"><div class="t-item-name">Banded Ankle Distraction</div><div class="t-item-detail">2×45s</div></div>
@@ -364,7 +362,7 @@
       <div class="block-label">Hip</div>
       <div class="t-item"><div class="t-item-name">90/90 Transitions</div><div class="t-item-detail">2×60s</div></div>
       <div class="t-item"><div class="t-item-name">Hip Airplanes</div><div class="t-item-detail">3×8</div></div>
-      <div class="t-item"><div class="t-item-name">Good Mornings / Back Extensions</div><div class="t-item-detail">3×8</div></div>
+      <div class="t-item"><div class="t-item-name">Back Extensions (bodyweight)</div><div class="t-item-detail">3×10</div></div>
       <div class="t-item"><div class="t-item-name">Copenhagen Plank</div><div class="t-item-detail">2×12</div></div>
       <div class="t-item"><div class="t-item-name">Pigeon Stretch</div><div class="t-item-detail">2×60s</div></div>
       <div class="t-item"><div class="t-item-name">Hip Flexor Crunch</div><div class="t-item-detail">2×10</div></div>
@@ -374,11 +372,10 @@
       <div class="t-item"><div class="t-item-name">Dead Hang</div><div class="t-item-detail">3×60s</div></div>
       <div class="t-item"><div class="t-item-name">Pallof Press</div><div class="t-item-detail">4×10</div></div>
       <div class="t-item"><div class="t-item-name">Hanging Leg Raises</div><div class="t-item-detail">4×10</div></div>
-      <div class="block-label">Easy Run</div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Treadmill Zone 2</span></div>
-    <div class="t-body">
-      <div class="t-item"><div class="t-item-name">Target</div><div class="t-item-detail">6min/km pace · 5km</div></div>
-    </div>
+      <div class="block-label">Knee + tendon (easy, nowhere near failure)</div>
+      <div class="t-item"><div class="t-item-name">Isometric Split Squat Hold</div><div class="t-item-detail">3×30s per leg</div></div>
+      <div class="t-item"><div class="t-item-name">Slow Step-Downs (4s lowering)</div><div class="t-item-detail">3×8 per leg</div></div>
+      <div class="t-item"><div class="t-item-name">Tibialis Raises</div><div class="t-item-detail">2×15</div></div>
   </div>
 
 </div>
@@ -467,9 +464,6 @@
     4: {s:3, r:4, t:'Deload: week 1 weight, fewer sets'}
   };
   var INC = {sq:5, bp:2.5, wp:2.5, rdl:5};
-  var SAT = {
-    lunge: {1:'4 × 25m · 90s rest', 2:'5 × 25m · 90s rest', 3:'6 × 25m · 75s rest', 4:'Deload: 3 × 25m · 90s rest'}
-  };
 
   function liftText(lift, week) {
     var inc = INC[lift];
@@ -506,9 +500,6 @@
     });
     document.querySelectorAll('.lift-detail').forEach(function(d) {
       d.textContent = liftText(d.getAttribute('data-lift'), week);
-    });
-    document.querySelectorAll('.sat-detail').forEach(function(d) {
-      d.textContent = SAT[d.getAttribute('data-sat')][week];
     });
   }
 
