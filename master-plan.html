@@ -239,11 +239,10 @@
       <div class="progression-note">After week 4, start a new cycle from the week 3 weight.</div>
     </div>
       <div class="block-label">Compounds</div>
-    <div class="t-row static"><span class="t-row-label">Back Squat (heels elevated)</span><span class="week-detail-inline lift-detail" data-lift="sq">—</span></div>
+    <div class="t-row static"><span class="t-row-label" id="sq-label">Back Squat (heels elevated)</span><span class="week-detail-inline lift-detail" data-lift="sq">—</span></div>
     <div class="t-row static"><span class="t-row-label">Romanian Deadlift</span><span class="week-detail-inline lift-detail" data-lift="rdl">—</span></div>
       <div class="block-label">Secondary</div>
     <div class="t-row static"><span class="t-row-label">Bulgarian Split Squat</span><span class="week-detail-inline">3 × 8 per leg</span></div>
-    <div class="t-row static"><span class="t-row-label">Leg Extension</span><span class="week-detail-inline">3 × 12–15</span></div>
     <div class="t-row static"><span class="t-row-label">Hamstring Curl</span><span class="week-detail-inline">3 × 10</span></div>
       <div class="block-label">Accessory</div>
     <div class="t-row static"><span class="t-row-label">Calf Raises</span><span class="week-detail-inline">3 × 10–12</span></div>
@@ -264,9 +263,9 @@
       <div class="block-label">Compound</div>
     <div class="t-row static"><span class="t-row-label">Bench Press</span><span class="week-detail-inline lift-detail" data-lift="bp">—</span></div>
       <div class="block-label">Secondary</div>
-    <div class="t-row static"><span class="t-row-label">Strict Press</span><span class="week-detail-inline">3 × 5–6</span></div>
-    <div class="t-row static"><span class="t-row-label">Chest-Supported Row</span><span class="week-detail-inline">4 × 8</span></div>
-    <div class="t-row static"><span class="t-row-label">Bent Over Row</span><span class="week-detail-inline">3 × 6–8</span></div>
+    <div class="t-row static"><span class="t-row-label">Dumbbell Shoulder Press</span><span class="week-detail-inline">3 × 8–10</span></div>
+    <div class="t-row static"><span class="t-row-label">Dumbbell Row</span><span class="week-detail-inline">3 × 8–10 per arm</span></div>
+    <div class="t-row static"><span class="t-row-label">T-Bar Row (chest supported)</span><span class="week-detail-inline">4 × 8</span></div>
       <div class="block-label">Accessory</div>
     <div class="t-row static"><span class="t-row-label">Biceps Curl</span><span class="week-detail-inline">3 × 8–10</span></div>
     <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12–15</span></div>
@@ -298,7 +297,7 @@
       <div class="block-label">Compound</div>
     <div class="t-row static"><span class="t-row-label">Weighted Pull-ups</span><span class="week-detail-inline lift-detail" data-lift="wp">—</span></div>
       <div class="block-label">Secondary</div>
-    <div class="t-row static"><span class="t-row-label">Incline DB Press</span><span class="week-detail-inline">3 × 8–10</span></div>
+    <div class="t-row static"><span class="t-row-label">Incline Press</span><span class="week-detail-inline">3 × 8–10</span></div>
       <div class="block-label">Superset A</div>
     <div class="t-row static"><span class="t-row-label">Dips</span><span class="week-detail-inline">3 × 8</span></div>
     <div class="t-row static"><span class="t-row-label">High Row</span><span class="week-detail-inline">3 × 10</span></div>
@@ -468,6 +467,7 @@
 
   function liftText(lift, week) {
     var inc = INC[lift];
+    if (lift === 'sq' && week === 4) return '3 × 10 · light, stop 3–4 reps short';
     if (lift === 'rdl') {
       if (week === 3) return '3 × 8 · +' + inc + ' kg';
       if (week === 4) return '2 × 8 · deload';
@@ -499,6 +499,8 @@
     document.querySelectorAll('.week-detail').forEach(function(d) {
       d.textContent = 'Week ' + week + ' of 4 · ' + CYCLE[week].t;
     });
+    var sqL = document.getElementById('sq-label');
+    if (sqL) sqL.textContent = (week === 4) ? 'Front Squat (pump week)' : 'Back Squat (heels elevated)';
     document.querySelectorAll('.lift-detail').forEach(function(d) {
       d.textContent = liftText(d.getAttribute('data-lift'), week);
     });
