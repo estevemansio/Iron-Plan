@@ -96,6 +96,11 @@
   }
   .day-nav button.active { background: var(--surface-2); color: var(--text); border-color: var(--faint); }
 
+
+  .sub-nav { display: grid; grid-template-columns: repeat(2,1fr); gap: 6px; margin: 12px 0 18px; }
+  .sub-nav button { background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 10px 4px; cursor: pointer; border-radius: 6px; }
+  .sub-nav button.active { background: var(--surface-2); color: var(--text); border-color: var(--faint); }
+
   .train-panel { max-width: 720px; margin: 0 auto; }
   .panel-label { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.01em; margin-bottom: 4px; }
   .panel-intro { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
@@ -184,10 +189,10 @@
 <div class="section active" id="section-tr">
 <div class="t-container">
 
-  <div class="t-header-label">Strength · Running · Hyrox</div>
+  <div class="t-header-label">Strength · Conditioning · Running</div>
   <div class="t-header-title">TRAINING <span style="color:var(--train)">PLAN</span></div>
 
-  <div class="week-pool">Mon Intervals · Tue Legs · Wed Upper A · Thu Long Run · Fri Upper B · Sat Hyrox Circuit · Sun Mobility + Tendon Work</div>
+  <div class="week-pool">Mon Legs · Tue WOD · Wed Upper A · Thu Run · Fri Upper B · Sat WOD · Sun Easy Run + Mobility</div>
 
   <div class="day-nav">
     <button id="trtab-day1" onclick="showTRTab('day1')" class="active">Mon</button>
@@ -200,34 +205,7 @@
   </div>
 
   <div class="train-panel" id="tr-panel-day1" style="display:none;display:block;">
-    <div class="panel-label">Monday — Intervals</div>
-    <div class="panel-intro">One session from the pool below.</div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Norwegian</span></div>
-    <div class="t-body">
-      <ul class="steps-list"><li>10min warm-up jog</li></ul>
-      <div class="steps-heading">4 sets</div><ul class="steps-list"><li>4min at 90–95% max HR</li><li>3min easy jog</li></ul>
-      <ul class="steps-list"><li>10min easy cooldown jog</li></ul>
-    </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Threshold</span></div>
-    <div class="t-body">
-      <div class="steps-heading">All at race pace, 2min rest between</div><ul class="steps-list"><li>2km</li><li>3km</li><li>4km</li><li>3km</li><li>2km</li></ul>
-    </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">T-Volume</span></div>
-    <div class="t-body">
-      <ul class="steps-list"><li>2km warm-up</li><li>2×1200m (90s rest)</li><li>4×800m (60s rest)</li><li>8×400m (60s rest)</li><li>1km cooldown</li></ul>
-    </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Track Records</span></div>
-    <div class="t-body">
-      <ul class="steps-list"><li>1km warm-up</li><li>10×1km (60s rest)</li><li>1km cooldown</li></ul>
-    </div>
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The 800's</span></div>
-    <div class="t-body">
-      <ul class="steps-list"><li>2km warm-up</li><li>10×800m (60s rest)</li><li>1km cooldown</li></ul>
-    </div>
-  </div>
-
-  <div class="train-panel" id="tr-panel-day2" style="display:none;">
-    <div class="panel-label">Tuesday — Legs</div>
+    <div class="panel-label">Monday — Legs</div>
     
 
     <div class="progression">
@@ -242,71 +220,16 @@
     <div class="t-row static"><span class="t-row-label" id="sq-label">Back Squat (heels elevated)</span><span class="week-detail-inline lift-detail" data-lift="sq">—</span></div>
     <div class="t-row static"><span class="t-row-label">Romanian Deadlift</span><span class="week-detail-inline lift-detail" data-lift="rdl">—</span></div>
       <div class="block-label">Secondary</div>
-    <div class="t-row static"><span class="t-row-label">Bulgarian Split Squat</span><span class="week-detail-inline">3 × 8 per leg</span></div>
+    <div class="t-row static"><span class="t-row-label">Bulgarian Split Squat</span><span class="week-detail-inline">4 × 8 per leg</span></div>
     <div class="t-row static"><span class="t-row-label">Hamstring Curl</span><span class="week-detail-inline">3 × 10</span></div>
       <div class="block-label">Accessory</div>
     <div class="t-row static"><span class="t-row-label">Calf Raises</span><span class="week-detail-inline">3 × 10–12</span></div>
   </div>
 
-  <div class="train-panel" id="tr-panel-day3" style="display:none;">
-    <div class="panel-label">Wednesday — Upper A</div>
-    
-
-    <div class="progression">
-      <div class="progression-head">
-        <div class="progression-label">Compound progression</div>
-        <div class="week-detail" data-tab="tr">—</div>
-      </div>
-      <div class="wk-pills"><button class="wk-pill" data-tab="tr" data-week="1" onclick="setWeek(1)">1</button><button class="wk-pill" data-tab="tr" data-week="2" onclick="setWeek(2)">2</button><button class="wk-pill" data-tab="tr" data-week="3" onclick="setWeek(3)">3</button><button class="wk-pill" data-tab="tr" data-week="4" onclick="setWeek(4)">4</button></div>
-      <div class="progression-note">After week 4, start a new cycle from the week 3 weight.</div>
-    </div>
-      <div class="block-label">Compound</div>
-    <div class="t-row static"><span class="t-row-label">Bench Press</span><span class="week-detail-inline lift-detail" data-lift="bp">—</span></div>
-      <div class="block-label">Secondary</div>
-    <div class="t-row static"><span class="t-row-label">Dumbbell Shoulder Press</span><span class="week-detail-inline">3 × 8–10</span></div>
-    <div class="t-row static"><span class="t-row-label">Dumbbell Row</span><span class="week-detail-inline">3 × 8–10 per arm</span></div>
-    <div class="t-row static"><span class="t-row-label">T-Bar Row (chest supported)</span><span class="week-detail-inline">4 × 8</span></div>
-      <div class="block-label">Accessory</div>
-    <div class="t-row static"><span class="t-row-label">Biceps Curl</span><span class="week-detail-inline">3 × 8–10</span></div>
-    <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12–15</span></div>
-  </div>
-
-  <div class="train-panel" id="tr-panel-day4" style="display:none;">
-    <div class="panel-label">Thursday — Long Run</div>
-    
-    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Long Run</span></div>
-    <div class="t-body">
-      <div class="t-item"><div class="t-item-name">Target</div><div class="t-item-detail">Zone 2 aerobic base · 60–75 minutes · conversational pace</div></div>
-    </div>
-  </div>
-
-  <div class="train-panel" id="tr-panel-day5" style="display:none;">
-    <div class="panel-label">Friday — Upper B</div>
-    <div class="panel-intro">Superset Dips with High Row to stay inside an hour.</div>
-
-    <div class="progression">
-      <div class="progression-head">
-        <div class="progression-label">Compound progression</div>
-        <div class="week-detail" data-tab="tr">—</div>
-      </div>
-      <div class="wk-pills"><button class="wk-pill" data-tab="tr" data-week="1" onclick="setWeek(1)">1</button><button class="wk-pill" data-tab="tr" data-week="2" onclick="setWeek(2)">2</button><button class="wk-pill" data-tab="tr" data-week="3" onclick="setWeek(3)">3</button><button class="wk-pill" data-tab="tr" data-week="4" onclick="setWeek(4)">4</button></div>
-      <div class="progression-note">After week 4, start a new cycle from the week 3 weight.</div>
-    </div>
-      <div class="block-label">Power</div>
-    <div class="t-row static"><span class="t-row-label">Hang Clean</span><span class="week-detail-inline">3 × 5</span></div>
-      <div class="block-label">Compound</div>
-    <div class="t-row static"><span class="t-row-label">Weighted Pull-ups</span><span class="week-detail-inline lift-detail" data-lift="wp">—</span></div>
-      <div class="block-label">Secondary</div>
-    <div class="t-row static"><span class="t-row-label">Incline Press</span><span class="week-detail-inline">3 × 8–10</span></div>
-      <div class="block-label">Superset A</div>
-    <div class="t-row static"><span class="t-row-label">Dips</span><span class="week-detail-inline">3 × 8</span></div>
-    <div class="t-row static"><span class="t-row-label">High Row</span><span class="week-detail-inline">3 × 10</span></div>
-      <div class="block-label">Accessory</div>
-    <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12–15</span></div>
-  </div>
-
-  <div class="train-panel" id="tr-panel-day6" style="display:none;">
-    <div class="panel-label">Saturday — Hyrox Circuit</div>
+  <div class="train-panel" id="tr-panel-day2" style="display:none;">
+    <div class="panel-label">Tuesday — WOD</div>
+    <div class="sub-nav"><button class="active" onclick="showSub(this,'day2','hyrox')">Hyrox</button><button onclick="showSub(this,'day2','cf')">CrossFit</button></div>
+    <div class="sub-panel" data-sub="hyrox">
     <div class="panel-intro">One circuit from the pool. Keep the whole session to 60–75 minutes.</div>
     <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Baseline</span></div>
     <div class="t-body">
@@ -349,10 +272,272 @@
       <div class="steps-heading">Set 2</div><ul class="steps-list"><li>5 rounds: 16cal Ski + 16cal Row + 16cal Bike + 200m Run</li></ul>
       <div class="steps-heading">Set 3</div><ul class="steps-list"><li>1.5km Run</li><li>3 rounds: 40 Lunges + 40 WB's</li><li>1.5km Run</li></ul>
     </div>
+    </div>
+    <div class="sub-panel" data-sub="cf" style="display:none;">
+    <div class="panel-intro">Lighter day, 25–40 min. Pick one, moderate loads, stop 2 reps short. Double-unders: do 2× single-unders if you can't do them yet.</div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Ski &amp; Swing</span></div>
+    <div class="t-body">
+      <div class="steps-heading">5 Rounds · cap 30 min</div><ul class="steps-list"><li>500m SkiErg</li><li>15 KB Swing</li><li>10 Chin-Up</li><li>10 Air Squat</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Thruster Couplet</span></div>
+    <div class="t-body">
+      <div class="steps-heading">21-15-9 for time</div><ul class="steps-list"><li>DB Thruster</li><li>Pull-Up</li></ul>
+      <div class="steps-heading">Then</div><ul class="steps-list"><li>800m Row</li></ul>
+      <div class="steps-heading">Cap 25 min</div>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Wall Ball &amp; Row</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 25</div><ul class="steps-list"><li>250m Row</li><li>15 Wall Ball</li><li>10 Push-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Snatch Rounds</span></div>
+    <div class="t-body">
+      <div class="steps-heading">6 Rounds · cap 30 min</div><ul class="steps-list"><li>10 DB Snatch (5 per arm)</li><li>10 Reverse Lunge</li><li>8 Dip</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Bike Mixer</span></div>
+    <div class="t-body">
+      <div class="steps-heading">EMOM 28 (7 rounds of 4 min)</div><ul class="steps-list"><li>Min 1: 15 cal Assault Bike</li><li>Min 2: 12 Push-Up</li><li>Min 3: 12 Goblet Squat</li><li>Min 4: 10 Chin-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Light Front Squat</span></div>
+    <div class="t-body">
+      <div class="steps-heading">5 Rounds · cap 30 min</div><ul class="steps-list"><li>8 Front Squat (light-moderate barbell)</li><li>10 Chin-Up</li><li>15 cal Assault Bike</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Rope Burner</span></div>
+    <div class="t-body">
+      <div class="steps-heading">5 Rounds · cap 30 min</div><ul class="steps-list"><li>40 Double-Under (or 2x single-unders)</li><li>10 Push-Up</li><li>10 Goblet Squat</li><li>10 Pull-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Press &amp; Pull</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 24</div><ul class="steps-list"><li>6 Barbell Strict Press</li><li>8 Chin-Up</li><li>10 Dip</li><li>12 cal Assault Bike</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Bike &amp; Swing</span></div>
+    <div class="t-body">
+      <div class="steps-heading">4 Rounds · cap 35 min</div><ul class="steps-list"><li>15 cal Assault Bike</li><li>20 KB Swing</li><li>15 Air Squat</li><li>10 Push-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Barbell Triplet</span></div>
+    <div class="t-body">
+      <div class="steps-heading">5 Rounds · cap 35 min</div><ul class="steps-list"><li>6 Hang Power Clean (moderate)</li><li>8 Push Press</li><li>12 Air Squat</li><li>10 cal SkiErg</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Easy Deadlift EMOM</span></div>
+    <div class="t-body">
+      <div class="steps-heading">EMOM 24 (6 rounds of 4 min)</div><ul class="steps-list"><li>Min 1: 8 Deadlift (light-moderate)</li><li>Min 2: 12 Push-Up</li><li>Min 3: 12 cal Row</li><li>Min 4: 10 Pull-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Dumbbell Grinder</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 25</div><ul class="steps-list"><li>10 DB Strict Press</li><li>10 Goblet Squat</li><li>10 DB Row per arm</li><li>12 Walking Lunge</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Engine Mix</span></div>
+    <div class="t-body">
+      <div class="steps-heading">For time · cap 35 min</div><ul class="steps-list"><li>1000m Row</li><li>30 Wall Ball</li><li>20 Chin-Up</li><li>600m SkiErg</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Burpee Bike</span></div>
+    <div class="t-body">
+      <div class="steps-heading">6 Rounds · cap 35 min</div><ul class="steps-list"><li>12 cal Assault Bike</li><li>8 Burpee</li><li>10 Dip</li><li>12 Walking Lunge</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Barbell Thruster Couplet</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 20</div><ul class="steps-list"><li>6 Barbell Thruster (light-moderate)</li><li>6 Pull-Up</li><li>20 Double-Under (or 2x single-unders)</li></ul>
+    </div>
+    </div>
+  </div>
+
+  <div class="train-panel" id="tr-panel-day3" style="display:none;">
+    <div class="panel-label">Wednesday — Upper A</div>
+    
+
+    <div class="progression">
+      <div class="progression-head">
+        <div class="progression-label">Compound progression</div>
+        <div class="week-detail" data-tab="tr">—</div>
+      </div>
+      <div class="wk-pills"><button class="wk-pill" data-tab="tr" data-week="1" onclick="setWeek(1)">1</button><button class="wk-pill" data-tab="tr" data-week="2" onclick="setWeek(2)">2</button><button class="wk-pill" data-tab="tr" data-week="3" onclick="setWeek(3)">3</button><button class="wk-pill" data-tab="tr" data-week="4" onclick="setWeek(4)">4</button></div>
+      <div class="progression-note">After week 4, start a new cycle from the week 3 weight.</div>
+    </div>
+      <div class="block-label">Compound</div>
+    <div class="t-row static"><span class="t-row-label">Bench Press</span><span class="week-detail-inline lift-detail" data-lift="bp">—</span></div>
+      <div class="block-label">Secondary</div>
+    <div class="t-row static"><span class="t-row-label">Dumbbell Shoulder Press</span><span class="week-detail-inline">3 × 8–10</span></div>
+    <div class="t-row static"><span class="t-row-label">Dumbbell Row</span><span class="week-detail-inline">3 × 8–10 per arm</span></div>
+    <div class="t-row static"><span class="t-row-label">T-Bar Row (chest supported)</span><span class="week-detail-inline">4 × 8</span></div>
+      <div class="block-label">Accessory</div>
+    <div class="t-row static"><span class="t-row-label">Biceps Curl</span><span class="week-detail-inline">3 × 8–10</span></div>
+    <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12–15</span></div>
+  </div>
+
+  <div class="train-panel" id="tr-panel-day4" style="display:none;">
+    <div class="panel-label">Thursday — Run</div>
+    <div class="panel-intro">The only run of the week. Alternate: long run one week, one interval session the next.</div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Long Run</span></div>
+    <div class="t-body">
+      <div class="t-item"><div class="t-item-name">Target</div><div class="t-item-detail">Zone 2 aerobic base · 60–75 minutes · conversational pace</div></div>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Norwegian</span></div>
+    <div class="t-body">
+      <ul class="steps-list"><li>10min warm-up jog</li></ul>
+      <div class="steps-heading">4 sets</div><ul class="steps-list"><li>4min at 90–95% max HR</li><li>3min easy jog</li></ul>
+      <ul class="steps-list"><li>10min easy cooldown jog</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Threshold</span></div>
+    <div class="t-body">
+      <div class="steps-heading">All at race pace, 2min rest between</div><ul class="steps-list"><li>2km</li><li>3km</li><li>4km</li><li>3km</li><li>2km</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">T-Volume</span></div>
+    <div class="t-body">
+      <ul class="steps-list"><li>2km warm-up</li><li>2×1200m (90s rest)</li><li>4×800m (60s rest)</li><li>8×400m (60s rest)</li><li>1km cooldown</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Track Records</span></div>
+    <div class="t-body">
+      <ul class="steps-list"><li>1km warm-up</li><li>10×1km (60s rest)</li><li>1km cooldown</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The 800's</span></div>
+    <div class="t-body">
+      <ul class="steps-list"><li>2km warm-up</li><li>10×800m (60s rest)</li><li>1km cooldown</li></ul>
+    </div>
+  </div>
+
+  <div class="train-panel" id="tr-panel-day5" style="display:none;">
+    <div class="panel-label">Friday — Upper B</div>
+    <div class="panel-intro">Superset Dips with High Row to stay inside an hour.</div>
+
+    <div class="progression">
+      <div class="progression-head">
+        <div class="progression-label">Compound progression</div>
+        <div class="week-detail" data-tab="tr">—</div>
+      </div>
+      <div class="wk-pills"><button class="wk-pill" data-tab="tr" data-week="1" onclick="setWeek(1)">1</button><button class="wk-pill" data-tab="tr" data-week="2" onclick="setWeek(2)">2</button><button class="wk-pill" data-tab="tr" data-week="3" onclick="setWeek(3)">3</button><button class="wk-pill" data-tab="tr" data-week="4" onclick="setWeek(4)">4</button></div>
+      <div class="progression-note">After week 4, start a new cycle from the week 3 weight.</div>
+    </div>
+      <div class="block-label">Power</div>
+    <div class="t-row static"><span class="t-row-label">Hang Clean</span><span class="week-detail-inline">3 × 5</span></div>
+      <div class="block-label">Compound</div>
+    <div class="t-row static"><span class="t-row-label">Weighted Pull-ups</span><span class="week-detail-inline lift-detail" data-lift="wp">—</span></div>
+      <div class="block-label">Secondary</div>
+    <div class="t-row static"><span class="t-row-label">Incline Press</span><span class="week-detail-inline">3 × 8–10</span></div>
+      <div class="block-label">Superset A</div>
+    <div class="t-row static"><span class="t-row-label">Dips</span><span class="week-detail-inline">3 × 8</span></div>
+    <div class="t-row static"><span class="t-row-label">High Row</span><span class="week-detail-inline">3 × 10</span></div>
+      <div class="block-label">Accessory</div>
+    <div class="t-row static"><span class="t-row-label">Lateral Raises</span><span class="week-detail-inline">3 × 12–15</span></div>
+  </div>
+
+  <div class="train-panel" id="tr-panel-day6" style="display:none;">
+    <div class="panel-label">Saturday — WOD</div>
+    <div class="sub-nav"><button class="active" onclick="showSub(this,'day6','hyrox')">Hyrox</button><button onclick="showSub(this,'day6','cf')">CrossFit</button></div>
+    <div class="sub-panel" data-sub="hyrox">
+    <div class="panel-intro">One circuit from the pool. Keep the whole session to 60–75 minutes.</div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Baseline</span></div>
+    <div class="t-body">
+      <ul class="steps-list"><li>3×1km Run (60s rest)</li><li>50 WB's</li><li>3×1km Row (60s rest)</li><li>50 WB's</li><li>3×1km Ski (60s rest)</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Devil's Touch</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 20 — Block 1</div><ul class="steps-list"><li>400m Run</li><li>30 WB's</li><li>15 Devil Press</li></ul>
+      <div class="steps-heading">AMRAP 20 — Block 2</div><ul class="steps-list"><li>500m Ski</li><li>50m Sled Push</li><li>20 BBJ</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Burpee Road</span></div>
+    <div class="t-body">
+      <div class="steps-heading">4 Rounds</div><ul class="steps-list"><li>1km Ski</li><li>20 BBJ</li><li>1km Run</li><li>20 BBJ</li><li>30 WB's</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Engine Builder</span></div>
+    <div class="t-body">
+      <div class="steps-heading">Bookends</div><ul class="steps-list"><li>2×1km Ski</li><li>2×1km Row</li></ul>
+      <div class="steps-heading">5 Rounds (between the bookends)</div><ul class="steps-list"><li>400m Run</li><li>20 BBJ</li><li>30 WB's</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Captain Thrust</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 20 — Block 1</div><ul class="steps-list"><li>400m Run</li><li>10 Thrusters</li></ul>
+      <div class="steps-heading">AMRAP 20 — Block 2</div><ul class="steps-list"><li>10 Box Jump Overs</li><li>10 Power Clean</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Hail Mary</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 40</div><ul class="steps-list"><li>1km Run</li><li>1km Row</li><li>30 Barbell Walking Lunges</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Leg Commitment</span></div>
+    <div class="t-body">
+      <div class="steps-heading">5 Rounds</div><ul class="steps-list"><li>10 Front Squats</li><li>40m Sled Push</li><li>20 Reverse Lunge</li><li>400m Run</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Christmas Time</span></div>
+    <div class="t-body">
+      <div class="steps-heading">AMRAP 40</div><ul class="steps-list"><li>400m Run</li><li>50m Sled Push (go lighter than 250kg if needed)</li><li>30 Walking Lunges</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Elite15</span></div>
+    <div class="t-body">
+      <div class="steps-heading">Set 1</div><ul class="steps-list"><li>1.5km Run</li><li>3 rounds: 20 BBJ + 150m Farmers Carry</li><li>1.5km Run</li></ul>
+      <div class="steps-heading">Set 2</div><ul class="steps-list"><li>5 rounds: 16cal Ski + 16cal Row + 16cal Bike + 200m Run</li></ul>
+      <div class="steps-heading">Set 3</div><ul class="steps-list"><li>1.5km Run</li><li>3 rounds: 40 Lunges + 40 WB's</li><li>1.5km Run</li></ul>
+    </div>
+    </div>
+    <div class="sub-panel" data-sub="cf" style="display:none;">
+    <div class="panel-intro">Hero-style, 40–60 min. Pick one, go hard. Double-unders: do 2× single-unders if you can't do them yet.</div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Murph</span></div>
+    <div class="t-body">
+      <div class="steps-heading">For time · cap 60 min · vest 9/6 kg if you can</div><ul class="steps-list"><li>1 mile Run</li><li>100 Pull-Up</li><li>200 Push-Up</li><li>300 Air Squat</li><li>1 mile Run</li></ul>
+      <div class="steps-heading">Note</div><ul class="steps-list"><li>Split the reps any way you like.</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Paul Martini</span></div>
+    <div class="t-body">
+      <div class="steps-heading">For time · cap 50 min</div><ul class="steps-list"><li>20 Burpee</li><li>5 Deadlift</li><li>20 Toes to Bar</li><li>5 Deadlift</li><li>20 Wall Ball</li><li>5 Deadlift</li><li>20 Hand-Release Push-Up</li><li>5 Deadlift (143/102 kg, scale to your level)</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Jordan (extended)</span></div>
+    <div class="t-body">
+      <div class="steps-heading">For time · cap 50 min</div><ul class="steps-list"><li>1000m Row</li><li>100 KB Swing (24/16 kg)</li><li>100 Sit-Up</li><li>100 Air Squat</li><li>100 Push-Up</li><li>25 cal Assault Bike</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Felix the Cat</span></div>
+    <div class="t-body">
+      <div class="steps-heading">6 Rounds for time · cap 50 min (vest, barbell 40/20 kg)</div><ul class="steps-list"><li>9 Burpee</li><li>9 Box Jump</li><li>9 Pull-Up</li><li>9 Thruster</li><li>9 Toes to Bar</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Vincent Giammona (extended)</span></div>
+    <div class="t-body">
+      <div class="steps-heading">7 Rounds · cap 55 min (original is 5) · 52/35 kg</div><ul class="steps-list"><li>5 Front Squat</li><li>15 Toes to Bar</li><li>25 Air Squat</li><li>50 Double-Under (or 2x single-unders)</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">McLaren + Row</span></div>
+    <div class="t-body">
+      <div class="steps-heading">Part 1 · AMRAP 20</div><ul class="steps-list"><li>3 Thruster (50% of bodyweight)</li><li>5 Box Jump (61/51 cm)</li><li>7 Hand-Release Push-Up</li></ul>
+      <div class="steps-heading">Rest 5 min, then Part 2 · 3 Rounds for time</div><ul class="steps-list"><li>800m Row</li><li>25 Air Squat</li><li>15 Pull-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Wod You Looking At (extended)</span></div>
+    <div class="t-body">
+      <div class="steps-heading">Part 1 · 24 min EMOM, rotate the 4 minutes</div><ul class="steps-list"><li>Min 1: 6 Deadlift</li><li>Min 2: 15 Sit-Up</li><li>Min 3: 10 Shoulder Press</li><li>Min 4: 10 Burpee</li></ul>
+      <div class="steps-heading">Part 2 · AMRAP 12</div><ul class="steps-list"><li>5 Pull-Up</li><li>10 Push-Up</li><li>15 Air Squat</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Assault Lift Pyramid</span></div>
+    <div class="t-body">
+      <div class="steps-heading">9 Rounds: 3-6-9-12-15-12-9-6-3 · cap 55 min (61/43 kg)</div><ul class="steps-list"><li>Power Clean</li><li>Front Squat</li><li>Push Press</li><li>Assault Bike (calories)</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">The Long Chipper</span></div>
+    <div class="t-body">
+      <div class="steps-heading">For time · cap 55 min</div><ul class="steps-list"><li>1000m Row</li><li>100 Air Squat</li><li>30 cal Assault Bike</li><li>80 Walking Lunge</li><li>60 Push-Up</li><li>40 Pull-Up</li><li>600m SkiErg</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Power Rounds</span></div>
+    <div class="t-body">
+      <div class="steps-heading">6 Rounds for time · cap 45 min</div><ul class="steps-list"><li>6 Power Clean (moderate)</li><li>8 Front Squat</li><li>6 Push Press</li><li>8 Chin-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Engine Split</span></div>
+    <div class="t-body">
+      <div class="steps-heading">4 Rounds for time · cap 55 min</div><ul class="steps-list"><li>30 cal Assault Bike</li><li>25 Wall Ball</li><li>15 Pull-Up</li><li>40 Double-Under (or 2x single-unders)</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Snatch Hero</span></div>
+    <div class="t-body">
+      <div class="steps-heading">5 Rounds for time · cap 50 min</div><ul class="steps-list"><li>20 DB Snatch (10 per arm)</li><li>20 Reverse Lunge</li><li>15 Dip</li><li>500m Row</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Hinge Hero</span></div>
+    <div class="t-body">
+      <div class="steps-heading">3 Rounds for time · cap 45 min</div><ul class="steps-list"><li>15 Deadlift</li><li>30 KB Swing</li><li>45 Air Squat</li><li>60 Double-Under (or 2x single-unders)</li><li>15 cal Assault Bike</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Triple Erg Hero</span></div>
+    <div class="t-body">
+      <div class="steps-heading">4 Rounds for time · cap 55 min</div><ul class="steps-list"><li>20 cal Assault Bike</li><li>500m Row</li><li>400m SkiErg</li><li>12 Barbell Thruster</li><li>12 Chin-Up</li></ul>
+    </div>
+    <div class="t-row" onclick="toggleRow(this)"><span class="t-row-arrow">›</span><span class="t-row-label">Press Hero</span></div>
+    <div class="t-body">
+      <div class="steps-heading">5 Rounds for time · cap 50 min</div><ul class="steps-list"><li>1000m Row</li><li>10 Barbell Strict Press</li><li>20 Goblet Squat</li><li>15 Chin-Up</li><li>10 DB Press</li></ul>
+    </div>
+    </div>
   </div>
 
   <div class="train-panel" id="tr-panel-day7" style="display:none;">
-    <div class="panel-label">Sunday — Mobility + Tendon Work</div>
+    <div class="panel-label">Sunday — Easy Run + Mobility + Tendon Work</div>
+    <div class="block-label">Easy Run</div>
+      <div class="t-item"><div class="t-item-name">Easy Run</div><div class="t-item-detail">30–40 min · Zone 1–2 · very easy, conversational pace</div></div>
     
       <div class="block-label">Ankle</div>
       <div class="t-item"><div class="t-item-name">Banded Ankle Distraction</div><div class="t-item-detail">2×45s</div></div>
@@ -547,6 +732,13 @@
   }
 
   window.addEventListener('DOMContentLoaded', renderWeek);
+
+function showSub(btn, day, sub) {
+  var p = document.getElementById('tr-panel-' + day);
+  p.querySelectorAll('.sub-nav button').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  p.querySelectorAll('.sub-panel').forEach(function(s){ s.style.display = s.getAttribute('data-sub') === sub ? 'block' : 'none'; });
+}
 </script>
 
 </body>
